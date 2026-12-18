@@ -161,8 +161,8 @@ namespace HardMode.Systems
 
 		private void BindIncomeValues(IJsonWriter writer)
 		{
-			writer.ArrayBegin(14u);
-			for (var i = 0; i < 14; i++)
+			writer.ArrayBegin((uint)IncomeSource.Count);
+			for (var i = 0; i < (int)IncomeSource.Count; i++)
 			{
 				writer.Write(EconomyUtility.GetIncome((IncomeSource)i, m_CityServiceBudgetSystem.GetIncome((IncomeSource)i)));
 			}
@@ -208,24 +208,11 @@ namespace HardMode.Systems
 
 		private void BindExpenseValues(IJsonWriter writer)
 		{
-			writer.ArrayBegin(16u);
-			for (var i = 0; i < 15; i++)
+			writer.ArrayBegin((uint)ExpenseSource.Count);
+			for (var i = 0; i < (int)ExpenseSource.Count; i++)
 			{
 				writer.Write(-EconomyUtility.GetExpense((ExpenseSource)i, m_CityServiceBudgetSystem.GetExpense((ExpenseSource)i)));
 			}
-
-			var m_City = m_CitySystem.City;
-			var demoCost = 0;
-			if (EntityManager.TryGetBuffer<PendingDemolitionCosts>(m_City, true, out var demoCostsBuffer))
-			{
-				for (var i = 0; i < demoCostsBuffer.Length; i++)
-				{
-					var demoCosts = demoCostsBuffer[i];
-					demoCost -= demoCosts.m_Value;
-				}
-			}
-
-			writer.Write(demoCost);
 
 			writer.ArrayEnd();
 		}

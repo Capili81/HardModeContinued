@@ -29,13 +29,14 @@ The mod first rebalances individual income and expense categories, then applies 
 * Hard: income receives only a small bonus, expenses use the full rebalanced value, milestone rewards are 50,000 or 100,000 on every fourth milestone, building demolition costs are divided by 2.5, and terraforming costs use a high factor.
 * Good Luck: income receives no difficulty bonus, expenses are increased to 110%, regular milestone rewards are removed, building demolition costs are charged at full value, and terraforming uses the highest cost factor.
 * Final milestone: milestone 20 still grants 1,000,000 on all difficulties.
+* For public service buildings with a known construction cost, demolition fees are capped at 10% (Easy), 20% (Medium), 35% (Hard), or 50% (Good Luck) of the base construction cost. Lower fees stay unchanged.
 
 ## Current limitations
 * Road, path, rail, pipe, cable, and other network demolitions do not currently charge demolition costs.
 * The public options are intentionally kept simple while compatibility with current game versions is tested.
 
 ## Compatibility
-* Tested on Cities: Skylines II 1.6.0f1.
+* Tested on Cities: Skylines II 1.7.0f1.
 * Do not use together with the original Hard Mode mod.
 * This continuation is intended to replace the original Hard Mode mod.
 * May conflict with other economy overhaul mods.
@@ -51,15 +52,13 @@ There are no immediate promises for new features. Road/network demolition costs 
   <Screenshot Value="Properties/Screenshot_04.png" />
   <Screenshot Value="Properties/Screenshot_05.png" />
   <Tag Value="Code Mod" />
-  <ModVersion Value="1.2.6" />
-  <GameVersion Value="1.6.*" />
+  <ModVersion Value="1.2.7" />
+  <GameVersion Value="1.7.*" />
   <AccessLevel Value="Public" />
   <ChangeLog>
-# v1.2.6
-## Terraforming costs
-* Added terraforming costs when terrain height is changed with the terrain tool.
-* Terraforming costs scale with the selected Economy Difficulty: Easy x1, Medium x2, Hard x3, Good Luck x4.
-* Added an option to enable or disable terraforming costs.
+# v1.2.7
+* Updated the budget display for Cities: Skylines II 1.7.0f1. Fixed service fees showing NaN and accounted for the new leisure income and upkeep categories.
+* Capped demolition fees for public service buildings such as wind turbines at 10% (Easy), 20% (Medium), 35% (Hard), or 50% (Good Luck) of base construction cost. Private buildings are unaffected.
 </ChangeLog>
   <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/hard-mode-continued-bug-reports.1926592/" />
   <ExternalLink Type="github" Url="https://github.com/Capili81/HardModeContinued" />

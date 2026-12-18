@@ -99,20 +99,38 @@ namespace HardMode.Systems
 				return 0;
 			}
 
+			var maxPercent = 50;
 			switch (Mod.Settings?.EconomyDifficulty)
 			{
 				case Domain.EconomyDifficulty.Easy:
+					maxPercent = 10;
 					cost /= 6f;
 					break;
 				case Domain.EconomyDifficulty.Medium:
+					maxPercent = 20;
 					cost /= 4f;
 					break;
 				case Domain.EconomyDifficulty.Hard:
+					maxPercent = 35;
 					cost /= 2.5f;
 					break;
 			}
 
-			return math.min(1_000_000, Mathf.RoundToInt(cost / 100f) * 100);
+			var price = math.min(1_000_000, Mathf.RoundToInt(cost / 100f) * 100);
+			// Cap after rounding so large service structures never exceed their limit.
+			if (EntityManager.TryGetComponent<PrefabRef>(entity, out var prefab)
+				&& EntityManager.HasComponent<ServiceObjectData>(prefab.m_Prefab)
+				&& EntityManager.TryGetComponent<PlaceableObjectData>(prefab.m_Prefab, out var placeable)
+				&& placeable.m_ConstructionCost > 0
+				&& !EntityManager.HasComponent<ResidentialProperty>(entity)
+				&& !EntityManager.HasComponent<CommercialProperty>(entity)
+				&& !EntityManager.HasComponent<IndustrialProperty>(entity)
+				&& !EntityManager.HasComponent<OfficeProperty>(entity))
+			{
+				return math.min(price, (int)((long)placeable.m_ConstructionCost * maxPercent / 100));
+			}
+
+			return price;
 		}
 
 		private float GetDemolitionCostImpl(Entity entity)
